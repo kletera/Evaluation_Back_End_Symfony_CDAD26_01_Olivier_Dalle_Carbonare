@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un Article{% endblock %}
+
+{% block body %}
+    <div>
+        <h1>Ajouter un Article</h1>
+    
+        {{ form_start(form) }}
+    
+            {{ form_label(form.title) }}
+            {{ form_widget(form.title) }}
+    
+            {{ form_label(form.content) }}
+            {{ form_widget(form.content) }}
+            
+            {{ form_label(form.author) }}
+            {{ form_widget(form.author) }}
+            {{ form_errors(form.author) }}
+    
+            {{ form_label(form.categories) }}
+            {{ form_widget(form.categories) }}
+            {{ form_errors(form.categories) }}
+    
+            {{ form_rest(form) }}
+        {{ form_end(form) }}
+        <twig:Toast/>
+    </div>
+{% endblock %}

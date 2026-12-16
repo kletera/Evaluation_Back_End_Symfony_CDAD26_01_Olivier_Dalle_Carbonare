@@ -2,6 +2,8 @@
 
 namespace App\DataFixtures;
 
+use App\DataFixtures\Faker\CategoryProvider;
+use App\Entity\Category;
 use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -24,6 +26,18 @@ class AppFixtures extends Fixture
         );
 
         $manager->persist($admin);
+        
+
+       // Catégories
+        $categories = [];
+        foreach (CategoryProvider::GENRES as $genre) {
+            $category = new Category();
+            $category->setName($genre);
+
+            $manager->persist($category);
+            $categories[] = $category;
+        }
+
         $manager->flush();
     }
 }
