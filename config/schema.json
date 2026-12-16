@@ -11248,6 +11248,70 @@
                 },
                 "additionalProperties": false
             },
+            "symfonycasts_tailwind": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "input_css": {
+                        "$ref": "#/$defs/types/variable",
+                        "default": [
+                            "%kernel.project_dir%/assets/styles/app.css"
+                        ],
+                        "description": "Paths to CSS files to process through Tailwind"
+                    },
+                    "config_file": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "%kernel.project_dir%/tailwind.config.js",
+                        "description": "Path to the tailwind.config.js file"
+                    },
+                    "binary": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null,
+                        "description": "The tailwind binary to use instead of downloading a new one"
+                    },
+                    "binary_version": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null,
+                        "description": "Tailwind CLI version to download - required unless \"binary\" is set (run \"tailwind:init\" to configure)"
+                    },
+                    "binary_platform": {
+                        "anyOf": [
+                            {
+                                "enum": [
+                                    "auto",
+                                    "linux-arm64",
+                                    "linux-arm64-musl",
+                                    "linux-x64",
+                                    "linux-x64-musl",
+                                    "macos-arm64",
+                                    "macos-x64",
+                                    "windows-x64"
+                                ]
+                            },
+                            {
+                                "$ref": "#/$defs/types/param"
+                            }
+                        ],
+                        "default": "auto",
+                        "description": "Tailwind CLI platform to download - \"auto\" will try to detect the platform automatically"
+                    },
+                    "postcss_config_file": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null,
+                        "description": "Path to PostCSS config file which is passed to the Tailwind CLI"
+                    },
+                    "strict_mode": {
+                        "$ref": "#/$defs/types/boolean_null",
+                        "default": null,
+                        "description": "When enabled, an exception will be thrown if there are no built assets (default: false in `test` env, true otherwise)"
+                    },
+                    "process_timeout": {
+                        "$ref": "#/$defs/types/integer",
+                        "default": 60,
+                        "description": "Timeout in seconds for the Tailwind build process - use \"0\" to disable"
+                    }
+                },
+                "additionalProperties": false
+            },
             "translation": {
                 "anyOf": [
                     {
@@ -11865,6 +11929,71 @@
                 },
                 "additionalProperties": false
             },
+            "twig_component": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "defaults": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "additionalProperties": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/types/object_null_or_true",
+                                    "properties": {
+                                        "template_directory": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": "components"
+                                        },
+                                        "name_prefix": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": ""
+                                        }
+                                    },
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": [
+                                        "string"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "anonymous_template_directory": {
+                        "$ref": "#/$defs/types/scalar",
+                        "description": "Defaults to `components`"
+                    },
+                    "profiler": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": "%kernel.debug%"
+                                    },
+                                    "collect_components": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true,
+                                        "description": "Collect components instances"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": "%kernel.debug%",
+                            "collect_components": true
+                        },
+                        "description": "Enables the profiler for Twig Component"
+                    }
+                },
+                "additionalProperties": false
+            },
             "twig_extra": {
                 "$ref": "#/$defs/types/object_null_or_true",
                 "properties": {
@@ -11897,7 +12026,7 @@
                                 "properties": {
                                     "enabled": {
                                         "$ref": "#/$defs/types/boolean",
-                                        "default": false
+                                        "default": true
                                     }
                                 },
                                 "additionalProperties": false
@@ -11909,7 +12038,7 @@
                             }
                         ],
                         "default": {
-                            "enabled": false
+                            "enabled": true
                         }
                     },
                     "markdown": {
@@ -12532,6 +12661,9 @@
         "stimulus": {
             "$ref": "#/$defs/nodes/stimulus"
         },
+        "symfonycasts_tailwind": {
+            "$ref": "#/$defs/nodes/symfonycasts_tailwind"
+        },
         "translation": {
             "$ref": "#/$defs/nodes/translation"
         },
@@ -12540,6 +12672,9 @@
         },
         "twig": {
             "$ref": "#/$defs/nodes/twig"
+        },
+        "twig_component": {
+            "$ref": "#/$defs/nodes/twig_component"
         },
         "twig_extra": {
             "$ref": "#/$defs/nodes/twig_extra"
@@ -12616,6 +12751,9 @@
                 "stimulus": {
                     "$ref": "#/$defs/nodes/stimulus"
                 },
+                "symfonycasts_tailwind": {
+                    "$ref": "#/$defs/nodes/symfonycasts_tailwind"
+                },
                 "translation": {
                     "$ref": "#/$defs/nodes/translation"
                 },
@@ -12624,6 +12762,9 @@
                 },
                 "twig": {
                     "$ref": "#/$defs/nodes/twig"
+                },
+                "twig_component": {
+                    "$ref": "#/$defs/nodes/twig_component"
                 },
                 "twig_extra": {
                     "$ref": "#/$defs/nodes/twig_extra"
@@ -12700,6 +12841,9 @@
                 "stimulus": {
                     "$ref": "#/$defs/nodes/stimulus"
                 },
+                "symfonycasts_tailwind": {
+                    "$ref": "#/$defs/nodes/symfonycasts_tailwind"
+                },
                 "translation": {
                     "$ref": "#/$defs/nodes/translation"
                 },
@@ -12708,6 +12852,9 @@
                 },
                 "twig": {
                     "$ref": "#/$defs/nodes/twig"
+                },
+                "twig_component": {
+                    "$ref": "#/$defs/nodes/twig_component"
                 },
                 "twig_extra": {
                     "$ref": "#/$defs/nodes/twig_extra"
@@ -12783,6 +12930,9 @@
                 "stimulus": {
                     "$ref": "#/$defs/nodes/stimulus"
                 },
+                "symfonycasts_tailwind": {
+                    "$ref": "#/$defs/nodes/symfonycasts_tailwind"
+                },
                 "translation": {
                     "$ref": "#/$defs/nodes/translation"
                 },
@@ -12791,6 +12941,9 @@
                 },
                 "twig": {
                     "$ref": "#/$defs/nodes/twig"
+                },
+                "twig_component": {
+                    "$ref": "#/$defs/nodes/twig_component"
                 },
                 "twig_extra": {
                     "$ref": "#/$defs/nodes/twig_extra"

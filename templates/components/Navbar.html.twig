@@ -1,4 +1,16 @@
 {# templates/components/Navbar.html.twig #}
 <header>
-    
+    <nav>
+        <a href="{{ path('app_article')}}" >Liste des Articles</a>
+        {% if app.user.userIdentifier is defined %}
+                {% if is_granted('ROLE_ADMIN') %}
+                
+                {% endif %}
+                <a href="{{ path('app_article_user')}}" >Mes articles</a>
+                <a href="{{ path('app_logout')}}" class="btn btn-sm btn-neutral">Se déconnecter</a>
+        {% else %}
+            <a href="{{ path('app_register')}}" >S'inscrire</a>
+            <a href="{{ path('app_login')}}">Se connecter</a>
+        {% endif %}
+    </nav>
 </header>

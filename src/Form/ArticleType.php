@@ -26,8 +26,6 @@ class ArticleType extends AbstractType
                 'label' => 'Saisir une description',
                 'required'=> true
             ])
-            ->add('createdAt', HiddenType::class)
-            ->add('author', HiddenType::class)
             ->add('categories', EntityType::class, [
                 'class' => Category::class,
                 'choice_label' => 'name',
@@ -37,7 +35,7 @@ class ArticleType extends AbstractType
                 'required'=> true
             ])
             ->add('save', SubmitType::class,[
-                'label'=> "Ajouter"
+                'label'=> $options['label_save_edit'],
             ])
         ;
     }
@@ -45,7 +43,9 @@ class ArticleType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => Article::class,
+            'data_class' => Article::class,    
+            'label_save_edit'=> 'Ajouter',
         ]);
+        $resolver->setAllowedTypes('label_save_edit', 'string');
     }
 }

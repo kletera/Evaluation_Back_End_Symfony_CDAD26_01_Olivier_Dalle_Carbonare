@@ -14,3 +14,12 @@ Email admin: admin@test.com
 Mot de pase : motdepasseadmin
 
 Attention toute création de l'administrateur entraine la supression d'utilisateur existant.
+
+Fonctionnaliter terminer:
+Consulter les article,
+S’inscrire / se connecter
+Créer un article / Mes articles
+Modifier
+
+En cour:
+supprimer un article

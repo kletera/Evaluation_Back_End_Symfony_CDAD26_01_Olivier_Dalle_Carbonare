@@ -40,4 +40,14 @@ class ArticleRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+    public function findArticleByUser(int $userId): array
+    {
+        return $this->createQueryBuilder('a')
+            ->andWhere('a.author = :userId')
+            ->setParameter('userId', $userId)
+            ->orderBy('a.id', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
 }

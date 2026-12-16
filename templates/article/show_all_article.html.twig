@@ -16,6 +16,10 @@
                 <th scope="col">Autheur</th>
                 <th scope="col">Date</th>
                 <th scope="col">Categories</th>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <th scope="col">Modifier</th>
+                    <th scope="col">Suprimer</th>
+                {% endif %}
             </tr>
         </thead>
         <tbody>
@@ -29,11 +33,44 @@
                         {{category.name}}
                     {% endfor %}
                 </td>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <td><a href="{{path('app_article_update',{id: art.id})}}">✏️ Modifier</a></td>
+                    <td><button type="button"
+                            onclick="confirm_delete_modal.showModal()" >
+                        Supprimer
+                    </button></td>
+                {% endif %}
             </tr>
+            {# Modal de confirmation #}
+            <dialog id="confirm_delete_modal" class="modal">
+                <div class="modal-box">
+                    <h3 class="text-lg font-bold">Confirmer la suppression</h3>
+                    <p class="py-4">
+                        Voulez-vous vraiment supprimer « {{ art.title }} » ? Cette action est irréversible.
+                    </p>
+
+                    <div class="modal-action">
+                        <form method="dialog">
+                            <button class="btn">Annuler</button>
+                        </form>
+
+                        <twig:ConfirmDeleteForm 
+                        :form="deleteForm" 
+                        message="Supprimer l'article" />
+                    </div>
+                </div>
+
+                <form method="dialog" class="modal-backdrop">
+                    <button>close</button>
+                </form>
+            </dialog>
             {% endfor %}
         </tbody>
     </table>
     {% else %}
         <p>Aucun article enregistrer</p>
     {% endif %}
+
+    
+    <twig:Toast/>
 {% endblock %}

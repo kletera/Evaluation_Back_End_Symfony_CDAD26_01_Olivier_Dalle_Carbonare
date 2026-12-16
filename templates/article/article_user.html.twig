@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste de tes article{% endblock %}
+
+{% block body %}
+    <h1>Liste de tes article</h1>
+    <a href="{{ path('app_article') }}">+ Ajouter un livre</a>
+
+    {% if article %}
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Autheur</th>
+                <th scope="col">Date</th>
+                <th scope="col">Categories</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for art in article %}
+            <tr>
+                <th scope="row">{{art.title}}</th>
+                <td>{{art.author.username}}</td>
+                <td>{{art.createdAt ? art.createdAt|date('d/m/Y') : '—'}}</td>
+                <td>
+                    {% for category in art.categories %}
+                        {{category.name}}
+                    {% endfor %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>Aucun article enregistrer</p>
+    {% endif %}
+{% endblock %}
